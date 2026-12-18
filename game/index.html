@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a card game of embers and tides</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E✦%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Emberfall Duel card game">
+  <div id="table-glow"></div>
+
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">✦</span> EMBERFALL <b>DUEL</b></div>
+    <div id="turn-banner">Your turn</div>
+    <div class="top-actions">
+      <button id="btn-help" class="ghost-btn" type="button">? How to play</button>
+      <button id="btn-sound" class="ghost-btn" type="button">♪ Sound on</button>
+      <button id="btn-restart" class="ghost-btn" type="button">↻ Restart</button>
+    </div>
+  </header>
+
+  <section id="opponent-row" class="hero-row">
+    <div class="hero enemy" id="enemy-hero" title="The Ash Warden">
+      <div class="hero-portrait enemy-face">♜</div>
+      <div class="hero-meta">
+        <div class="hero-name">The Ash Warden</div>
+        <div class="hero-sub">Keeper of the cold hearth</div>
+      </div>
+      <div class="life-badge"><span class="heart">♥</span><span id="enemy-life">20</span></div>
+      <div class="mana-badge" id="enemy-mana">◆ 0/0</div>
+    </div>
+    <div id="enemy-hand" class="hand enemy-hand" aria-label="Opponent hand"></div>
+    <div class="deck-pile" id="enemy-deck"><div class="deck-back">✦</div><span id="enemy-deck-count">20</span></div>
+  </section>
+
+  <section id="board" aria-label="Battlefield">
+    <div class="board-row" id="enemy-board"></div>
+    <div id="midline"><span id="log-line">The embers stir. Play a card, then strike.</span></div>
+    <div class="board-row" id="player-board"></div>
+  </section>
+
+  <section id="player-row" class="hero-row">
+    <div class="hero player" id="player-hero" title="You, the Ember Keeper">
+      <div class="hero-portrait player-face">☀</div>
+      <div class="hero-meta">
+        <div class="hero-name">You · Ember Keeper</div>
+        <div class="hero-sub" id="player-hint">Click a card to play it</div>
+      </div>
+      <div class="life-badge"><span class="heart">♥</span><span id="player-life">20</span></div>
+      <div class="mana-badge player-mana" id="player-mana">◆ 1/1</div>
+    </div>
+    <div id="player-hand" class="hand player-hand" aria-label="Your hand"></div>
+    <div class="side-controls">
+      <div class="deck-pile small" id="player-deck"><div class="deck-back">✦</div><span id="player-deck-count">20</span></div>
+      <button id="btn-end" type="button">End turn ➜</button>
+    </div>
+  </section>
+
+  <div id="toast" role="status"></div>
+
+  <div id="overlay">
+    <div id="overlay-card">
+      <div id="overlay-kicker">A CARD GAME OF EMBERS &amp; TIDES</div>
+      <h1 id="overlay-title">EMBERFALL<br><span>DUEL</span></h1>
+      <p id="overlay-text">Outwit the Ash Warden. Spend ember mana on foxes, serpents and
+      storm-spells, guard your hearth, and bring the Warden's 20 life to zero
+      before your own flame goes out.</p>
+      <div id="overlay-cards"></div>
+      <div class="overlay-actions">
+        <button id="btn-play" type="button">▶ &nbsp;Start the duel</button>
+        <button id="btn-how" type="button">How to play</button>
+      </div>
+      <div id="overlay-keys">Mouse: click cards &amp; targets &nbsp;·&nbsp; Keys 1–7 play a card &nbsp;·&nbsp; E ends turn &nbsp;·&nbsp; R restarts</div>
+    </div>
+  </div>
+
+  <div id="help-panel" hidden>
+    <h2>How to play</h2>
+    <ul>
+      <li><b>◆ Mana</b> grows by 1 each turn (max 8) and refills. Cards cost the number in the blue gem.</li>
+      <li>Click a glowing card in your hand to play it. Creatures land on your row; spells fire at once.</li>
+      <li>Click one of your ready creatures, then click an enemy creature — or the Warden — to attack. Both deal their ⚔ attack to each other.</li>
+      <li><b>Guard</b> creatures must be attacked first. <b>Rush</b> creatures can attack the turn they arrive. Others wait a turn (💤).</li>
+      <li>Reduce the Ash Warden from ♥20 to ♥0. If your life hits 0, the hearth goes cold.</li>
+      <li>Keys: <b>1–7</b> play hand card, <b>E</b> end turn, <b>Esc</b> cancel, <b>R</b> restart, <b>M</b> mute.</li>
+    </ul>
+    <button id="btn-close-help" type="button">Back to the duel</button>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
